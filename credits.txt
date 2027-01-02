@@ -1,0 +1,353 @@
+﻿# 출처와 라이선스
+
+게임에 들어 있는 남의 자료만 적는다. 맵, 총, 산, 과녁의 모양과 화면 그림은 직접 만들었다.
+
+## 소리
+
+`src/client/sounds/`에 있다. 2026-12-29부터 31일까지 만들었고, 모두 자르고 크기와 음색을 맞췄다.
+
+| 파일 | 만든 방법 | 라이선스 |
+|---|---|---|
+| `rifle-*`, `smg-*`, `shotgun-*`, `sniper-*` (총소리) | 진짜 총과 폭죽을 녹음한 소리 여러 개를 겹치고, 계산해서 만든 폭풍파와 낮은 울림을 더했다. 만드는 스크립트는 `art/gunshots.py`다. 녹음은 Lumina SFX에 들어 있는 것이고 원래 자료는 아래에 있다. | 원래 녹음은 모두 CC0다. Lumina Open Game Audio License 1.0. 아래 `hit`와 같다. |
+| `whiz-*`, `hurt-*` (총알이 스치는 소리, 내가 맞는 소리) | 계산해서 만든 바람 소리와 울림에 Lumina SFX의 녹음을 조금 겹쳤다. 총소리와 같은 스크립트로 2026-12-31에 만들었다. | 위와 같다. |
+| `magazineOut`, `magazineIn`, `chamber`, `boltOpen`, `boltClose`, `pumpBack`, `pumpForward`, `shellIn`, `draw` | 내 컴퓨터에서 돌리는 소리 AI [Stable Audio 3 small SFX](https://huggingface.co/stabilityai)(Stability AI)에 장전 소리를 글로 설명해서 만들었다. | Stability AI Community License. 만든 소리는 만든 사람의 것이다. 1년에 버는 돈이 100만 달러보다 적으면 무료이고, 돈을 받는 게임으로 바꾸면 Stability AI에 등록해야 한다. 이 소리로 다른 AI를 학습시키지 않는다. Powered by Stability AI |
+| `hit` | Lumina SFX의 `armor-chip-confirms-contact`를 조금 낮췄다. 원래 녹음은 [Tapedeck open and closing](https://freesound.org/people/stecman/sounds/376059/)(stecman, CC0)과 [Normal click](https://freesound.org/people/Breviceps/sounds/448086/)(Breviceps, CC0)이다. | Lumina Open Game Audio License 1.0. 게임에 넣어 배포해도 되고 표시하지 않아도 된다. 소리만 모아서 소리 모음집으로 나눠 주면 안 된다. |
+| `kill` | Lumina SFX의 `armored-target-defeated-panel-latch`. 원래 녹음은 [mechanism.mp3](https://freesound.org/people/Rhulk/sounds/245462/)(Rhulk, CC0)이다. | 위와 같다. |
+| `shellOut`, `strap` | earshot의 `cloth/rustle`(옷이 스치는 소리)과 `velcro/rip`(찍찍이를 떼는 소리)을 자르고 겹쳤다. 2026-12-30에 만들었다. | 표시하지 않아도 자유롭게 쓸 수 있다. |
+| `head` | [earshot](https://github.com/Leonxlnx/earshot)의 `note/glass_clink`(유리잔 부딪치는 소리) | 표시하지 않아도 자유롭게 쓸 수 있다. |
+| `ice-1` | Lumina SFX의 `icicle-drop-onto-stone`. 원래 녹음은 [breaking glass](https://freesound.org/people/hifijohn/sounds/341070/)(hifijohn, CC0)이다. | Lumina Open Game Audio License 1.0. 위와 같다. |
+| `ice-2` | earshot의 `glass/break`(유리잔 깨지는 소리)를 낮췄다. | 표시하지 않아도 자유롭게 쓸 수 있다. |
+| `stone-1`, `stone-2` | Lumina SFX의 `rock-pile-impact`와 `stone-cairn-first-piece-gives-way`. 원래 녹음은 [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/567701/), [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/)(Nox_Sound, CC0), [Concrete Breaks Several Denoised](https://freesound.org/people/loganzsound/sounds/843339/)(loganzsound, CC0)이다. | Lumina Open Game Audio License 1.0. 위와 같다. |
+| `snow-*`, `ice-*`, `concrete-*`, `steel-*`, `wood-*` (발소리) | Lumina SFX의 발소리, 내려앉는 소리, 미끄러지는 소리를 바닥마다 골라 자르고 음색과 크기를 맞췄다. 눈에는 earshot의 `step/powder`(눈 밟는 소리)를 섞었다. 2026-12-30에 만들었고, 원래 녹음은 아래에 있다. | Lumina Open Game Audio License 1.0. 위와 같다. earshot은 표시하지 않아도 된다. |
+
+총소리의 원래 녹음은 모두 Freesound의 CC0 자료다.
+
+- 총: [Rifle Gun Shot AK47. close recording in a shooting range.](https://freesound.org/people/felix.blume/sounds/136399/)(felix.blume), [Two close range shots.wav](https://freesound.org/people/moosegravy/sounds/435405/)(moosegravy), [Baretta_22_ pistol _shots_1](https://freesound.org/people/TheGreenEyedGhost/sounds/707777/)(TheGreenEyedGhost)
+- 화약과 깡통: [Firecracker Explosion](https://freesound.org/people/unfa/sounds/609588/)(unfa), [Explosion in a can](https://freesound.org/people/SamsterBirdies/sounds/587887/)(SamsterBirdies)
+- 총알에 맞는 소리: [Feet Landing On Ground](https://freesound.org/people/elynch0901/sounds/464489/)(elynch0901), [Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav](https://freesound.org/people/Nox_Sound/sounds/495390/)(Nox_Sound)
+- 노리쇠: [Pump Action Shotgun Reload](https://freesound.org/people/AugustSandberg/sounds/508746/)(AugustSandberg)
+
+발소리의 원래 녹음은 모두 Freesound의 CC0 자료다.
+
+- 눈과 얼음: [Footsteps_Mountain_Boots_Snow_Walk_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/613849/)(Nox_Sound), [Footsteps in icy snow](https://freesound.org/people/AugustSandberg/sounds/677720/)(AugustSandberg), [footsteps snow crunchy close.wav](https://freesound.org/people/lwdickens/sounds/261222/)(lwdickens), [Break Ice](https://freesound.org/people/davilca/sounds/677230/)(davilca)
+- 콘크리트: [concrete_17a_boots_walk.wav](https://freesound.org/people/sturmankin/sounds/272253/)(sturmankin), [Walking on wet asphalt](https://freesound.org/people/SpinOpel/sounds/835102/)(SpinOpel), [SQUEEKY SNEAKERS ON TILE](https://freesound.org/people/klangfabrik/sounds/479138/)(klangfabrik)
+- 철판: [Footsteps on Metal](https://freesound.org/people/IENBA/sounds/698697/)(IENBA), [Metal Stairs Foot Steps](https://freesound.org/people/sagamusix/sounds/452421/)(sagamusix)
+- 나무: [Footsteps on wood floor](https://freesound.org/people/IENBA/sounds/485421/)(IENBA), [Hiking Boot Footsteps on Wooden Planks](https://freesound.org/people/Fission9/sounds/521589/)(Fission9)
+- 옷 스치는 소리: [Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav](https://freesound.org/people/Nox_Sound/sounds/495390/)(Nox_Sound)
+
+## 그림과 모형
+
+`src/client/assets/`에 있다. 아래 자료는 모두 CC0라서 표시하지 않아도 되고 마음대로 고쳐 써도 된다. 2026-12-29에 받아 색과 무늬를 바꿔 썼다. ([Poly Haven 라이선스](https://polyhaven.com/license))
+
+| 파일 | 바탕이 된 자료 |
+|---|---|
+| `site-color`, `site-detail` (맵 표면) | Poly Haven의 [snow_02](https://polyhaven.com/a/snow_02), [green_metal_rust](https://polyhaven.com/a/green_metal_rust), [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04), [rust_coarse_01](https://polyhaven.com/a/rust_coarse_01), [metal_plate](https://polyhaven.com/a/metal_plate), [concrete_wall_007](https://polyhaven.com/a/concrete_wall_007), [concrete_floor_worn_001](https://polyhaven.com/a/concrete_floor_worn_001), [wood_planks_grey](https://polyhaven.com/a/wood_planks_grey), [weathered_planks](https://polyhaven.com/a/weathered_planks), [rock_face_03](https://polyhaven.com/a/rock_face_03) |
+| `sky` (하늘)와 구운 빛 | Poly Haven의 [kloppenheim_06_puresky](https://polyhaven.com/a/kloppenheim_06_puresky) |
+| `arm-*` (장갑과 소매의 질감) | Poly Haven의 [leather_white](https://polyhaven.com/a/leather_white), [terlenka](https://polyhaven.com/a/terlenka), [rough_linen](https://polyhaven.com/a/rough_linen) |
+| `arm.glbz` (손 모양) | Blender Studio의 [Human Base Meshes 1.4.1](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip)에 있는 손에 장갑을 입혔다. |
+| `soldier.glbz`, `soldier-*` (사람) | 같은 자료의 몸에 맞춰 옷을 재단하고 천을 걸쳤다. 그 몸은 옷 속이라 게임에 들어 있지 않다. 장비와 색은 직접 만들었고, 손은 `arm.glbz`를 줄인 것이다. |
+
+## 코드
+
+라이선스 원문은 `LICENSES.txt`에 있고, 빌드하면 이 글과 함께 `credits.txt`가 된다.
+
+| 이름 | 라이선스 |
+|---|---|
+| [Three.js](https://threejs.org) 0.188.0 | MIT, Copyright © 2010-2026 three.js authors |
+| [Basis Universal](https://github.com/BinomialLLC/basis_universal) (그림의 압축을 푼다. Three.js에 들어 있다.) | Apache License 2.0, Binomial LLC |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) (모형의 압축을 풀고 삼각형을 줄인다. Three.js에 들어 있다.) | MIT, Copyright © 2016-2026 Arseny Kapoulkine |
+| [zstddec](https://github.com/donmccurdy/zstddec-wasm), [ktx-parse](https://github.com/donmccurdy/KTX-Parse) (그림 파일을 읽는다. Three.js에 들어 있다.) | MIT, Don McCurdy. 안에 든 [Zstandard](https://github.com/facebook/zstd)는 BSD 3-Clause, Facebook |
+
+
+라이선스 원문
+
+게임 안에 들어 있는 남의 코드의 라이선스 글이다. 무엇에 쓰는 코드인지는 CREDITS.md의 "코드"에 있다.
+빌드하면 CREDITS.md와 함께 credits.txt가 되어 게임과 같이 배포된다. (vite.config.ts)
+
+
+------------------------------------------------------------------------
+Three.js, meshoptimizer, zstddec, ktx-parse
+------------------------------------------------------------------------
+
+The MIT License
+
+Three.js: Copyright © 2010-2026 three.js authors
+meshoptimizer: Copyright (c) 2016-2026 Arseny Kapoulkine
+zstddec, ktx-parse: Copyright (c) 2020 Don McCurdy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+------------------------------------------------------------------------
+Zstandard (zstddec 안에 들어 있다)
+------------------------------------------------------------------------
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) 2016-present, Yann Collet, Facebook, Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+ list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+ endorse or promote products derived from this software without specific
+ prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+------------------------------------------------------------------------
+Basis Universal
+------------------------------------------------------------------------
+
+NOTICE
+
+Basis Universal™ Supercompressed GPU Texture Compression Library
+
+Copyright © 2016–2026 Binomial LLC. 
+All rights reserved except as granted under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+"Basis Universal" is a trademark of Binomial LLC.
+
+The documents in the Basis Universal wiki, and the Basis Universal library, example, and tool source code, fall under the Apache 2.0 license, unless otherwise explicitly indicated. 
+
+Redistributions or derivative works must include a readable copy of the attribution notices from this NOTICE file (see Apache License 2.0 §4(d)).
+
+If you modify the Basis Universal source code, specifications, or wiki documents and redistribute the files, you must cause any modified files to carry prominent notices stating that you changed the files (see Apache 2.0 §4(b)).
+
+**This software, documentation and specifications are provided "as is", without warranty of any kind (see Apache 2.0 §§7–8).**
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
